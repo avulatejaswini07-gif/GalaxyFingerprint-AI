@@ -244,15 +244,6 @@ function showGalaxies() {
 
 }
 
-function showAnalyzer() {
-
-    document.getElementById("analyzer").style.display = "block";
-
-    document.getElementById("analyzer").scrollIntoView({
-        behavior: "smooth"
-    });
-
-}
 
 function analyzeGalaxy() {
 
@@ -384,98 +375,6 @@ function analyzeGalaxy() {
     });
 }
     
-    
-    
-    let shape = document.getElementById("shape").value;
-    let color = document.getElementById("color").value;
-    let brightness = document.getElementById("brightness").value;
-
-    let canvas = document.getElementById("fingerprintCanvas");
-    let ctx = canvas.getContext("2d");
-
-    document.getElementById("result").innerHTML =
-        "🌌 Your Galaxy Fingerprint:<br>" +
-        shape + "-" + color + "-" + brightness;
-
-    canvas.style.display = "block";
-
-    let colors = {
-        Blue: "#42a5ff",
-        Red: "#ff5577",
-        Yellow: "#ffd75e"
-    };
-
-    let glow = colors[color];
-
-    ctx.clearRect(0, 0, 350, 350);
-    ctx.fillStyle = "#080d24";
-    ctx.fillRect(0, 0, 350, 350);
-
-    ctx.save();
-    ctx.translate(175, 175);
-
-    ctx.strokeStyle = glow;
-    ctx.lineWidth = 2;
-    ctx.shadowColor = glow;
-    ctx.shadowBlur = brightness === "High" ? 20 :
-                     brightness === "Medium" ? 12 : 5;
-
-    for (let i = 0; i < 25; i++) {
-        let radius = 35 + i * 4;
-        ctx.beginPath();
-
-        for (let t = 0; t <= Math.PI * 2; t += 0.03) {
-            let x = radius * Math.cos(t);
-            let y = radius * Math.sin(t);
-
-            if (shape === "Elliptical") {
-                x *= 0.8;
-                y *= 1.1;
-            }
-
-            if (shape === "Irregular") {
-                x *= 1 + 0.15 * Math.sin(t * 5);
-            }
-
-            if (shape === "Spiral") {
-                let twist = t + i * 0.07;
-                x = radius * Math.cos(twist);
-                y = radius * Math.sin(twist);
-            }
-
-            if (t === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-        }
-
-        ctx.stroke();
-    }
-
-    ctx.restore();
-    ctx.shadowBlur = 0;
-
-    for (let i = 0; i < 120; i++) {
-        ctx.fillStyle = "white";
-        ctx.globalAlpha = Math.random() * 0.9;
-
-        ctx.beginPath();
-        ctx.arc(
-            Math.random() * 350,
-            Math.random() * 350,
-            Math.random() * 2,
-            0,
-            Math.PI * 2
-        );
-        ctx.fill();
-    }
-
-    ctx.globalAlpha = 1;
-
-    canvas.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-}
-
 
 </script>
 
