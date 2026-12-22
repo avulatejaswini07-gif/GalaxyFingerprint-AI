@@ -235,6 +235,7 @@ margin:20px auto; border-radius:20px;">
 <script>
 
 function showGalaxies() {
+    
 
     document.getElementById("galaxies").style.display = "block";
 
@@ -246,6 +247,17 @@ function showGalaxies() {
 
 
 function analyzeGalaxy() {
+    
+
+function showAnalyzer() {
+
+    document.getElementById("analyzer").style.display = "block";
+
+    document.getElementById("analyzer").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
 
     let shape = document.getElementById("shape").value;
     let color = document.getElementById("color").value;
