@@ -1,19 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>GalaxyFingerprint AI</title>
 
 <style>
-
 * {
     box-sizing: border-box;
 }
 
 body {
-    background-color: #080d24;
+    background: #080d24;
     color: white;
     font-family: Arial, sans-serif;
     text-align: center;
@@ -28,14 +27,18 @@ h1 {
 }
 
 h2 {
-    margin-top: 35px;
     color: white;
+    margin-top: 30px;
+}
+
+h3 {
+    color: #c6d5ff;
 }
 
 p {
     color: #ccccdd;
-    font-size: 18px;
-    line-height: 1.5;
+    font-size: 17px;
+    line-height: 1.6;
 }
 
 .hero-image {
@@ -46,18 +49,18 @@ p {
 }
 
 button {
-    background-color: #657ee8;
+    background: #657ee8;
     color: white;
     padding: 15px 25px;
     border: none;
     border-radius: 10px;
     font-size: 17px;
-    margin: 15px;
+    margin: 12px;
     cursor: pointer;
 }
 
 button:hover {
-    background-color: #405ac0;
+    background: #405ac0;
 }
 
 #galaxies, #analyzer {
@@ -70,11 +73,10 @@ button:hover {
 }
 
 .galaxy {
-    margin: 30px 0;
-}
-
-.galaxy h3 {
-    font-size: 23px;
+    margin: 25px 0;
+    padding: 12px;
+    background: #111a3c;
+    border-radius: 12px;
 }
 
 select {
@@ -85,16 +87,26 @@ select {
     width: 85%;
     max-width: 300px;
     font-size: 16px;
+    min-height: 48px;
     background: white;
     color: #111;
-    min-height: 50px;
-    appearance: auto;
 }
 
 #result {
     color: #9dbaff;
-    overflow-wrap: anywhere;
     margin-top: 25px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#fingerprintCanvas {
+    display: none;
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 20px;
+    border: 1px solid #657ee8;
 }
 
 footer {
@@ -102,7 +114,6 @@ footer {
     color: #888;
     font-size: 13px;
 }
-
 </style>
 </head>
 
@@ -117,25 +128,17 @@ footer {
 <img
 class="hero-image"
 src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900"
-alt="Beautiful galaxy in deep space">
+alt="Beautiful galaxy in space">
 
-<p>
-Explore the universe with Artificial Intelligence.
-</p>
+<p>Explore the universe with Artificial Intelligence.</p>
+<p>Discover the unique digital fingerprint of every galaxy.</p>
 
-<p>
-Discover the unique digital fingerprint of every galaxy.
-</p>
-
-<button onclick="
-document.getElementById('galaxies').style.display='block';
-document.getElementById('galaxies').scrollIntoView({behavior:'smooth'});
-">
+<button onclick="showGalaxies()">
 Explore Galaxies 🚀
 </button>
 
 
-<!-- GALAXY SECTION -->
+<!-- GALAXY EXPLORATION -->
 
 <div id="galaxies">
 
@@ -143,30 +146,22 @@ Explore Galaxies 🚀
 
 <div class="galaxy">
 <h3>1. Milky Way</h3>
-<p>
-Our home galaxy, containing billions of stars.
-</p>
+<p>Our home galaxy, containing billions of stars.</p>
 </div>
 
 <div class="galaxy">
 <h3>2. Andromeda Galaxy</h3>
-<p>
-A beautiful spiral galaxy near the Milky Way.
-</p>
+<p>A beautiful spiral galaxy near the Milky Way.</p>
 </div>
 
 <div class="galaxy">
 <h3>3. Whirlpool Galaxy</h3>
-<p>
-A stunning spiral galaxy with a bright center.
-</p>
+<p>A stunning spiral galaxy with a bright center.</p>
 </div>
 
 <div class="galaxy">
 <h3>4. Sombrero Galaxy</h3>
-<p>
-A galaxy famous for its unique hat-like appearance.
-</p>
+<p>A galaxy famous for its hat-like appearance.</p>
 </div>
 
 <button onclick="showAnalyzer()">
@@ -175,15 +170,14 @@ Try Galaxy Fingerprint AI 🔬
 
 </div>
 
-<!-- AI ANALYZER SECTION -->
+
+<!-- FINGERPRINT ANALYZER -->
 
 <div id="analyzer">
 
 <h2>🔬 AI Galaxy Fingerprint Analyzer</h2>
 
-<p>
-Discover the unique identity of a galaxy!
-</p>
+<p>Choose your galaxy features and generate its fingerprint!</p>
 
 <h3>Select Galaxy Shape</h3>
 
@@ -193,9 +187,9 @@ Discover the unique identity of a galaxy!
 <option value="Irregular">Irregular</option>
 <option value="Barred Spiral">Barred Spiral</option>
 <option value="Ring">Ring Galaxy</option>
-<option value="Lenticular">Lenticular</option>
-</select> 
-<h3>Select Galaxy Color</h3>
+</select>
+
+<h3>Select Galaxy Colour</h3>
 
 <select id="color">
 <option value="Blue">Blue</option>
@@ -205,18 +199,15 @@ Discover the unique identity of a galaxy!
 <option value="Green">Green</option>
 <option value="Pink">Pink</option>
 <option value="Orange">Orange</option>
-<option value="Cyan">Cyan</option>
-<option value="White">White</option>
-<option value="Gold">Gold</option
 </select>
+
 <h3>Select Brightness</h3>
 
 <select id="brightness">
-    <option value="High">High</option>
-    <option value="Medium">Medium</option>
-    <option value="Low">Low</option>
+<option value="High">High</option>
+<option value="Medium">Medium</option>
+<option value="Low">Low</option>
 </select>
-<br>
 
 <button onclick="analyzeGalaxy()">
 Generate Fingerprint ✨
@@ -225,11 +216,9 @@ Generate Fingerprint ✨
 <h2 id="result"></h2>
 
 <canvas id="fingerprintCanvas"
-width="350" height="350"
-style="display:none; width:100%; max-width:350px;
-margin:20px auto; border-radius:20px;">
+width="350" height="350">
 </canvas>
-    
+
 </div>
 
 
@@ -243,204 +232,316 @@ margin:20px auto; border-radius:20px;">
 <script>
 
 function showGalaxies() {
-    
+    const section = document.getElementById("galaxies");
+    section.style.display = "block";
 
-    document.getElementById("galaxies").style.display = "block";
-
-    document.getElementById("galaxies").scrollIntoView({
+    section.scrollIntoView({
         behavior: "smooth"
     });
-
 }
+
+
 function showAnalyzer() {
+    const section = document.getElementById("analyzer");
+    section.style.display = "block";
 
-    document.getElementById("analyzer").style.display = "block";
-
-    document.getElementById("analyzer").scrollIntoView({
+    section.scrollIntoView({
         behavior: "smooth"
     });
-
 }
+
 
 function analyzeGalaxy() {
-    
-    let shape = document.getElementById("shape").value;
-    let color = document.getElementById("color").value;
-    let brightness = document.getElementById("brightness").value;
 
-    let canvas = document.getElementById("fingerprintCanvas");
-    let ctx = canvas.getContext("2d");
+    const shape = document.getElementById("shape").value;
+    const color = document.getElementById("color").value;
+    const brightness = document.getElementById("brightness").value;
+
+    const canvas = document.getElementById("fingerprintCanvas");
+    const ctx = canvas.getContext("2d");
 
     canvas.style.display = "block";
 
-    
-let colors = {
-    Blue: "#35aaff",
-    Red: "#ff477e",
-    Yellow: "#ffd65b",
-    Purple: "#a855f7",
-    Green: "#22c55e",
-    Pink: "#ec4899",
-    Orange: "#f97316",
-    Cyan: "#06b6d4",
-    White: "#ffffff",
-    Gold: "#ffd700"
-};
-    
-    let glow = colors[color];
-    let power = brightness === "High" ? 1.5 :
-                brightness === "Medium" ? 1 : 0.5;
+    const colors = {
+        Blue: "#35aaff",
+        Red: "#ff477e",
+        Yellow: "#ffd65b",
+        Purple: "#a855f7",
+        Green: "#22c55e",
+        Pink: "#ec4899",
+        Orange: "#f97316"
+    };
+
+    const glow = colors[color];
+
+    const power =
+        brightness === "High" ? 1.5 :
+        brightness === "Medium" ? 1 : 0.5;
+
+    const cx = 175;
+    const cy = 175;
+
+    // Clear canvas
 
     ctx.clearRect(0, 0, 350, 350);
 
     // Space background
-    let bg = ctx.createRadialGradient(175,175,5,175,175,230);
-    bg.addColorStop(0,"#18265b");
-    bg.addColorStop(0.5,"#090e2c");
-    bg.addColorStop(1,"#020513");
+
+    const bg = ctx.createRadialGradient(
+        cx, cy, 5, cx, cy, 230
+    );
+
+    bg.addColorStop(0, "#18265b");
+    bg.addColorStop(0.5, "#090e2c");
+    bg.addColorStop(1, "#020513");
 
     ctx.fillStyle = bg;
-    ctx.fillRect(0,0,350,350);
+    ctx.fillRect(0, 0, 350, 350);
 
     // Stars
-    for(let i=0;i<220;i++){
 
-        let x=Math.random()*350;
-        let y=Math.random()*350;
-        let r=Math.random()*1.8;
+    for (let i = 0; i < 220; i++) {
 
-        ctx.fillStyle="white";
-        ctx.globalAlpha=Math.random()*0.9;
+        const x = Math.random() * 350;
+        const y = Math.random() * 350;
+        const r = Math.random() * 1.8;
 
         ctx.beginPath();
-        ctx.arc(x,y,r,0,Math.PI*2);
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+
+        ctx.fillStyle = "white";
+        ctx.globalAlpha = Math.random() * 0.9;
         ctx.fill();
     }
 
-    ctx.globalAlpha=1;
+    ctx.globalAlpha = 1;
 
     // Nebula glow
-    let nebula=ctx.createRadialGradient(175,175,5,175,175,150);
-    nebula.addColorStop(0,glow);
-    nebula.addColorStop(0.4,glow+"55");
-    nebula.addColorStop(1,"transparent");
 
-    ctx.globalAlpha=0.35*power;
-    ctx.fillStyle=nebula;
-    ctx.fillRect(20,20,310,310);
-    ctx.globalAlpha=1;
+    const nebula = ctx.createRadialGradient(
+        cx, cy, 5, cx, cy, 150
+    );
+
+    nebula.addColorStop(0, glow);
+    nebula.addColorStop(0.4, glow + "55");
+    nebula.addColorStop(1, "transparent");
+
+    ctx.globalAlpha = 0.3 * power;
+    ctx.fillStyle = nebula;
+    ctx.fillRect(20, 20, 310, 310);
+    ctx.globalAlpha = 1;
+
+
+    // Draw galaxy in the centre
 
     ctx.save();
-    ctx.translate(175,175);
-
-    
-    // Galaxy shapes
-    ctx.save();
-    ctx.translate(175,175);
+    ctx.translate(cx, cy);
 
     ctx.strokeStyle = glow;
     ctx.shadowColor = glow;
     ctx.shadowBlur = 15 * power;
     ctx.lineWidth = 2.5;
-    ctx.globalAlpha = 0.7;
+    ctx.globalAlpha = 0.75;
 
-    if(shape === "Ring") {
 
-        for(let i=0;i<5;i++){
-            ctx.beginPath();
-            ctx.ellipse(0,0,65+i*12,65+i*12,0,0,Math.PI*2);
-            ctx.stroke();
-        }
+    // 1. SPIRAL GALAXY
 
-    } else if(shape === "Lenticular") {
+    if (shape === "Spiral") {
 
-        for(let i=0;i<6;i++){
-            ctx.beginPath();
-            ctx.ellipse(0,0,105-i*10,45-i*4,0,0,Math.PI*2);
-            ctx.stroke();
-        }
-
-    } else {
-
-        let arms =
-            shape === "Spiral" ? 5 :
-            shape === "Elliptical" ? 7 :
-            shape === "Irregular" ? 9 :
-            shape === "Barred Spiral" ? 2 : 5;
-
-        // Bar for barred spiral
-        if(shape === "Barred Spiral"){
-            ctx.save();
-            ctx.rotate(Math.PI/4);
-            ctx.fillStyle = glow;
-            ctx.fillRect(-65,-7,130,14);
-            ctx.restore();
-        }
-
-        for(let a=0;a<arms;a++){
+        for (let a = 0; a < 5; a++) {
 
             ctx.beginPath();
 
-            for(let t=0;t<Math.PI*7;t+=0.025){
+            for (let t = 0; t < Math.PI * 6; t += 0.025) {
 
-                let radius = 3+t*5;
-                let angle = t+a*(Math.PI*2/arms);
+                const radius = 3 + t * 5;
+                const angle = t + a * Math.PI * 2 / 5;
 
-                let irregular =
-                    shape === "Irregular"
-                    ? 1+0.22*Math.sin(t*3+a)
-                    : 1;
+                const x = radius * Math.cos(angle);
+                const y = radius * Math.sin(angle);
 
-                let x=radius*Math.cos(angle)*irregular;
-                let y=radius*Math.sin(angle)*irregular;
-
-                if(shape === "Elliptical"){
-                    x*=0.65;
-                    y*=1.15;
+                if (t === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
                 }
-
-                if(t===0) ctx.moveTo(x,y);
-                else ctx.lineTo(x,y);
             }
 
             ctx.stroke();
         }
     }
 
-    ctx.globalAlpha=1;
+
+    // 2. ELLIPTICAL GALAXY
+
+    else if (shape === "Elliptical") {
+
+        for (let i = 0; i < 9; i++) {
+
+            ctx.beginPath();
+
+            ctx.ellipse(
+                0, 0,
+                35 + i * 10,
+                20 + i * 5,
+                0, 0, Math.PI * 2
+            );
+
+            ctx.stroke();
+        }
+    }
+
+
+    // 3. IRREGULAR GALAXY
+
+    else if (shape === "Irregular") {
+
+        for (let i = 0; i < 65; i++) {
+
+            const angle = Math.random() * Math.PI * 2;
+            const radius = 25 + Math.random() * 100;
+
+            const x = Math.cos(angle) * radius;
+            const y = Math.sin(angle) * radius * 0.8;
+
+            ctx.beginPath();
+            ctx.arc(x, y, 3 + Math.random() * 6, 0, Math.PI * 2);
+            ctx.fillStyle = glow;
+            ctx.fill();
+        }
+    }
+
+
+    // 4. BARRED SPIRAL GALAXY
+
+    else if (shape === "Barred Spiral") {
+
+        // Central bar
+
+        ctx.save();
+        ctx.rotate(Math.PI / 5);
+        ctx.fillStyle = glow;
+        ctx.fillRect(-65, -7, 130, 14);
+        ctx.restore();
+
+        // Spiral arms
+
+        for (let a = 0; a < 2; a++) {
+
+            ctx.beginPath();
+
+            for (let t = 0; t < Math.PI * 6; t += 0.025) {
+
+                const radius = 12 + t * 5;
+                const angle = t + a * Math.PI;
+
+                const x = radius * Math.cos(angle);
+                const y = radius * Math.sin(angle);
+
+                if (t === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+
+            ctx.stroke();
+        }
+    }
+
+
+    // 5. RING GALAXY
+
+    else if (shape === "Ring") {
+
+        for (let i = 0; i < 6; i++) {
+
+            ctx.beginPath();
+
+            ctx.ellipse(
+                0, 0,
+                45 + i * 12,
+                45 + i * 12,
+                0, 0, Math.PI * 2
+            );
+
+            ctx.stroke();
+        }
+    }
+
     ctx.restore();
+    ctx.globalAlpha = 1;
+
 
     // Bright galaxy centre
-    let core=ctx.createRadialGradient(175,175,1,175,175,55);
 
-    core.addColorStop(0,"#ffffff");
-    core.addColorStop(0.15,glow);
-    core.addColorStop(0.5,glow+"88");
-    core.addColorStop(1,"transparent");
+    const core = ctx.createRadialGradient(
+        cx, cy, 1, cx, cy, 55
+    );
 
-    ctx.globalAlpha=power;
-    ctx.fillStyle=core;
+    core.addColorStop(0, "#ffffff");
+    core.addColorStop(0.15, glow);
+    core.addColorStop(0.5, glow + "88");
+    core.addColorStop(1, "transparent");
+
+    ctx.globalAlpha = power;
+    ctx.fillStyle = core;
 
     ctx.beginPath();
-    ctx.arc(175,175,60,0,Math.PI*2);
+    ctx.arc(cx, cy, 55, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.globalAlpha=1;
+    ctx.globalAlpha = 1;
 
-    // Final result
+
+    // Add fingerprint details
+
+    ctx.strokeStyle = glow;
+    ctx.shadowColor = glow;
+    ctx.shadowBlur = 8 * power;
+    ctx.lineWidth = 1.2;
+    ctx.globalAlpha = 0.5;
+
+    for (let i = 0; i < 5; i++) {
+
+        ctx.beginPath();
+
+        ctx.ellipse(
+            cx, cy,
+            65 + i * 8,
+            65 + i * 8,
+            0, 0.2, Math.PI * 1.8
+        );
+
+        ctx.stroke();
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+
+    // Generate fingerprint result
+
+    const fingerprintID =
+        "GAL-" +
+        Math.random().toString(36).substring(2, 8).toUpperCase();
+
     document.getElementById("result").innerHTML =
-        "🌌 Your Galaxy Fingerprint:<br>" +
-        shape+"-"+color+"-"+brightness;
+        "🌌 YOUR GALAXY FINGERPRINT<br><br>" +
+        "Fingerprint ID: " + fingerprintID + "<br>" +
+        "Galaxy Shape: " + shape + "<br>" +
+        "Galaxy Colour: " + color + "<br>" +
+        "Brightness: " + brightness + "<br><br>" +
+        "✨ Your galaxy has a unique visual identity!";
 
     canvas.scrollIntoView({
-        behavior:"smooth",
-        block:"center"
+        behavior: "smooth",
+        block: "center"
     });
+
 }
-    
 
 </script>
 
 </body>
-    
 </html>
