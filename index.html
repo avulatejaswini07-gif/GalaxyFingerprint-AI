@@ -274,12 +274,20 @@ function analyzeGalaxy() {
 
     canvas.style.display = "block";
 
-    let colors = {
-        Blue: "#35aaff",
-        Red: "#ff477e",
-        Yellow: "#ffdc65"
-    };
-
+    
+let colors = {
+    Blue: "#35aaff",
+    Red: "#ff477e",
+    Yellow: "#ffd65b",
+    Purple: "#a855f7",
+    Green: "#22c55e",
+    Pink: "#ec4899",
+    Orange: "#f97316",
+    Cyan: "#06b6d4",
+    White: "#ffffff",
+    Gold: "#ffd700"
+};
+    
     let glow = colors[color];
     let power = brightness === "High" ? 1.5 :
                 brightness === "Medium" ? 1 : 0.5;
@@ -326,43 +334,81 @@ function analyzeGalaxy() {
     ctx.save();
     ctx.translate(175,175);
 
-    // Galaxy spiral arms
-    let arms=shape==="Spiral"?5:shape==="Elliptical"?7:9;
+    
+    // Galaxy shapes
+    ctx.save();
+    ctx.translate(175,175);
 
-    for(let a=0;a<arms;a++){
+    ctx.strokeStyle = glow;
+    ctx.shadowColor = glow;
+    ctx.shadowBlur = 15 * power;
+    ctx.lineWidth = 2.5;
+    ctx.globalAlpha = 0.7;
 
-        ctx.beginPath();
+    if(shape === "Ring") {
 
-        for(let t=0;t<Math.PI*7;t+=0.025){
-
-            let radius=3+t*5;
-
-            let angle=t+a*(Math.PI*2/arms);
-
-            let irregular=shape==="Irregular"?
-                1+0.22*Math.sin(t*3+a):1;
-
-            let x=radius*Math.cos(angle)*irregular;
-            let y=radius*Math.sin(angle)*irregular;
-
-            if(shape==="Elliptical"){
-                x*=0.65;
-                y*=1.15;
-            }
-
-            if(t===0) ctx.moveTo(x,y);
-            else ctx.lineTo(x,y);
+        for(let i=0;i<5;i++){
+            ctx.beginPath();
+            ctx.ellipse(0,0,65+i*12,65+i*12,0,0,Math.PI*2);
+            ctx.stroke();
         }
 
-        ctx.strokeStyle=glow;
-        ctx.lineWidth=2.5;
-        ctx.shadowColor=glow;
-        ctx.shadowBlur=15*power;
-        ctx.globalAlpha=0.65;
+    } else if(shape === "Lenticular") {
 
-        ctx.stroke();
+        for(let i=0;i<6;i++){
+            ctx.beginPath();
+            ctx.ellipse(0,0,105-i*10,45-i*4,0,0,Math.PI*2);
+            ctx.stroke();
+        }
+
+    } else {
+
+        let arms =
+            shape === "Spiral" ? 5 :
+            shape === "Elliptical" ? 7 :
+            shape === "Irregular" ? 9 :
+            shape === "Barred Spiral" ? 2 : 5;
+
+        // Bar for barred spiral
+        if(shape === "Barred Spiral"){
+            ctx.save();
+            ctx.rotate(Math.PI/4);
+            ctx.fillStyle = glow;
+            ctx.fillRect(-65,-7,130,14);
+            ctx.restore();
+        }
+
+        for(let a=0;a<arms;a++){
+
+            ctx.beginPath();
+
+            for(let t=0;t<Math.PI*7;t+=0.025){
+
+                let radius = 3+t*5;
+                let angle = t+a*(Math.PI*2/arms);
+
+                let irregular =
+                    shape === "Irregular"
+                    ? 1+0.22*Math.sin(t*3+a)
+                    : 1;
+
+                let x=radius*Math.cos(angle)*irregular;
+                let y=radius*Math.sin(angle)*irregular;
+
+                if(shape === "Elliptical"){
+                    x*=0.65;
+                    y*=1.15;
+                }
+
+                if(t===0) ctx.moveTo(x,y);
+                else ctx.lineTo(x,y);
+            }
+
+            ctx.stroke();
+        }
     }
 
+    ctx.globalAlpha=1;
     ctx.restore();
 
     // Bright galaxy centre
