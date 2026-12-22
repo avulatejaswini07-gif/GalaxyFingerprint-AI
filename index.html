@@ -255,6 +255,136 @@ function showAnalyzer() {
 }
 
 function analyzeGalaxy() {
+
+    let shape = document.getElementById("shape").value;
+    let color = document.getElementById("color").value;
+    let brightness = document.getElementById("brightness").value;
+
+    let canvas = document.getElementById("fingerprintCanvas");
+    let ctx = canvas.getContext("2d");
+
+    canvas.style.display = "block";
+
+    let colors = {
+        Blue: "#35aaff",
+        Red: "#ff477e",
+        Yellow: "#ffdc65"
+    };
+
+    let glow = colors[color];
+    let power = brightness === "High" ? 1.5 :
+                brightness === "Medium" ? 1 : 0.5;
+
+    ctx.clearRect(0, 0, 350, 350);
+
+    // Space background
+    let bg = ctx.createRadialGradient(175,175,5,175,175,230);
+    bg.addColorStop(0,"#18265b");
+    bg.addColorStop(0.5,"#090e2c");
+    bg.addColorStop(1,"#020513");
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0,0,350,350);
+
+    // Stars
+    for(let i=0;i<220;i++){
+
+        let x=Math.random()*350;
+        let y=Math.random()*350;
+        let r=Math.random()*1.8;
+
+        ctx.fillStyle="white";
+        ctx.globalAlpha=Math.random()*0.9;
+
+        ctx.beginPath();
+        ctx.arc(x,y,r,0,Math.PI*2);
+        ctx.fill();
+    }
+
+    ctx.globalAlpha=1;
+
+    // Nebula glow
+    let nebula=ctx.createRadialGradient(175,175,5,175,175,150);
+    nebula.addColorStop(0,glow);
+    nebula.addColorStop(0.4,glow+"55");
+    nebula.addColorStop(1,"transparent");
+
+    ctx.globalAlpha=0.35*power;
+    ctx.fillStyle=nebula;
+    ctx.fillRect(20,20,310,310);
+    ctx.globalAlpha=1;
+
+    ctx.save();
+    ctx.translate(175,175);
+
+    // Galaxy spiral arms
+    let arms=shape==="Spiral"?5:shape==="Elliptical"?7:9;
+
+    for(let a=0;a<arms;a++){
+
+        ctx.beginPath();
+
+        for(let t=0;t<Math.PI*7;t+=0.025){
+
+            let radius=3+t*5;
+
+            let angle=t+a*(Math.PI*2/arms);
+
+            let irregular=shape==="Irregular"?
+                1+0.22*Math.sin(t*3+a):1;
+
+            let x=radius*Math.cos(angle)*irregular;
+            let y=radius*Math.sin(angle)*irregular;
+
+            if(shape==="Elliptical"){
+                x*=0.65;
+                y*=1.15;
+            }
+
+            if(t===0) ctx.moveTo(x,y);
+            else ctx.lineTo(x,y);
+        }
+
+        ctx.strokeStyle=glow;
+        ctx.lineWidth=2.5;
+        ctx.shadowColor=glow;
+        ctx.shadowBlur=15*power;
+        ctx.globalAlpha=0.65;
+
+        ctx.stroke();
+    }
+
+    ctx.restore();
+
+    // Bright galaxy centre
+    let core=ctx.createRadialGradient(175,175,1,175,175,55);
+
+    core.addColorStop(0,"#ffffff");
+    core.addColorStop(0.15,glow);
+    core.addColorStop(0.5,glow+"88");
+    core.addColorStop(1,"transparent");
+
+    ctx.globalAlpha=power;
+    ctx.fillStyle=core;
+
+    ctx.beginPath();
+    ctx.arc(175,175,60,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.globalAlpha=1;
+
+    // Final result
+    document.getElementById("result").innerHTML =
+        "🌌 Your Galaxy Fingerprint:<br>" +
+        shape+"-"+color+"-"+brightness;
+
+    canvas.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+}
+    
+    
     
     let shape = document.getElementById("shape").value;
     let color = document.getElementById("color").value;
