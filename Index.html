@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GalaxyFingerprint AI</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #080d24;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+}
+
+h1 {
+    color: #9dbaff;
+    font-size: 35px;
+    margin-top: 40px;
+}
+
+h2 {
+    margin-top: 35px;
+    color: white;
+}
+
+p {
+    color: #ccccdd;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.hero-image {
+    width: 90%;
+    max-width: 450px;
+    border-radius: 15px;
+    margin: 20px auto;
+}
+
+button {
+    background-color: #657ee8;
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    margin: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #405ac0;
+}
+
+#galaxies, #analyzer {
+    display: none;
+    margin: 35px auto;
+    padding: 20px;
+    border: 1px solid #657ee8;
+    border-radius: 15px;
+    max-width: 600px;
+}
+
+.galaxy {
+    margin: 30px 0;
+}
+
+.galaxy h3 {
+    font-size: 23px;
+}
+
+select {
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px;
+    width: 85%;
+    max-width: 300px;
+    font-size: 16px;
+    background: white;
+    color: #111;
+}
+
+#result {
+    color: #9dbaff;
+    overflow-wrap: anywhere;
+    margin-top: 25px;
+}
+
+footer {
+    margin-top: 50px;
+    color: #888;
+    font-size: 13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+
+<h1>🌌 GalaxyFingerprint AI</h1>
+
+<h2>Every Galaxy Has a Story</h2>
+
+<img
+class="hero-image"
+src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900"
+alt="Beautiful galaxy in deep space">
+
+<p>
+Explore the universe with Artificial Intelligence.
+</p>
+
+<p>
+Discover the unique digital fingerprint of every galaxy.
+</p>
+
+<button onclick="showGalaxies()">
+Explore Galaxies 🚀
+</button>
+
+
+<!-- GALAXY SECTION -->
+
+<div id="galaxies">
+
+<h2>Discover Our Galaxies 🌌</h2>
+
+<div class="galaxy">
+<h3>1. Milky Way</h3>
+<p>
+Our home galaxy, containing billions of stars.
+</p>
+</div>
+
+<div class="galaxy">
+<h3>2. Andromeda Galaxy</h3>
+<p>
+A beautiful spiral galaxy near the Milky Way.
+</p>
+</div>
+
+<div class="galaxy">
+<h3>3. Whirlpool Galaxy</h3>
+<p>
+A stunning spiral galaxy with a bright center.
+</p>
+</div>
+
+<div class="galaxy">
+<h3>4. Sombrero Galaxy</h3>
+<p>
+A galaxy famous for its unique hat-like appearance.
+</p>
+</div>
+
+<button onclick="showAnalyzer()">
+Try Galaxy Fingerprint AI 🔬
+</button>
+
+</div>
+
+
+<!-- AI ANALYZER SECTION -->
+
+<div id="analyzer">
+
+<h2>🔬 AI Galaxy Fingerprint Analyzer</h2>
+
+<p>
+Discover the unique identity of a galaxy!
+</p>
+
+<h3>Select Galaxy Shape</h3>
+
+<select id="shape">
+<option value="Spiral">Spiral</option>
+<option value="Elliptical">Elliptical</option>
+<option value="Irregular">Irregular</option>
+</select>
+
+<h3>Select Galaxy Color</h3>
+
+<select id="color">
+<option value="Blue">Blue</option>
+<option value="Red">Red</option>
+<option value="Yellow">Yellow</option>
+</select>
+
+<h3>Select Brightness</h3>
+
+<select id="brightness">
+<option value="High">High</option>
+<option value="Medium">Medium</option>
+<option value="Low">Low</option>
+</select>
+
+<br>
+
+<button onclick="analyzeGalaxy()">
+Generate Fingerprint ✨
+</button>
+
+<h2 id="result"></h2>
+
+</div>
+
+
+<footer>
+<p>GalaxyFingerprint AI | Explore Beyond the Stars 🌠</p>
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function showGalaxies() {
+
+    document.getElementById("galaxies").style.display = "block";
+
+    document.getElementById("galaxies").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+function showAnalyzer() {
+
+    document.getElementById("analyzer").style.display = "block";
+
+    document.getElementById("analyzer").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+function analyzeGalaxy() {
+
+    let shape = document.getElementById("shape").value;
+
+    let color = document.getElementById("color").value;
+
+    let brightness = document.getElementById("brightness").value;
+
+    let fingerprint = shape + "-" + color + "-" + brightness;
+
+    document.getElementById("result").innerHTML =
+    "🌌 Your Galaxy Fingerprint:<br>" + fingerprint;
+
+}
+
+</script>
+
+</body>
+</html>
