@@ -124,7 +124,10 @@ Explore the universe with Artificial Intelligence.
 Discover the unique digital fingerprint of every galaxy.
 </p>
 
-<button onclick="showGalaxies()">
+<button onclick="
+document.getElementById('galaxies').style.display='block';
+document.getElementById('galaxies').scrollIntoView({behavior:'smooth'});
+">
 Explore Galaxies 🚀
 </button>
 
